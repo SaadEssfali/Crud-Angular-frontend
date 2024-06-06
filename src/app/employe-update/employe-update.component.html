@@ -1,0 +1,21 @@
+<div class="container mt-5">
+    <h2>Edit Employee</h2>
+    <form (ngSubmit)="onSubmit()" [formGroup]="employeeFormupdate">
+      <div class="form-group">
+        <label for="id">ID</label>
+        <input type="text" class="form-control" id="id" formControlName="id" required >
+        <label for="nom">Nom</label>
+        <input type="text" class="form-control" id="nom" formControlName="nom" required maxlength="50">
+      </div>
+      <div class="form-group">
+        <label for="prenom">Prénom</label>
+        <input type="text" class="form-control" id="prenom" formControlName="prenom" required maxlength="50">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" class="form-control" id="email" formControlName="email" required>
+      </div>
+      <button type="submit" class="btn btn-primary mt-3">Submit</button>
+    </form>
+  </div>
+  

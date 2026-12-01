@@ -1,27 +1,89 @@
-# Springbootangular
+# Crud Frontend – Angular
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.2.
+Interface web de gestion d'employés (CRUD) développée avec Angular 18 et Bootstrap. Elle consomme l'API REST Spring Boot du dépôt [Crud-bakcend-springboot](https://github.com/SaadEssfali/Crud-bakcend-springboot).
 
-## Development server
+![Angular](https://img.shields.io/badge/Angular-18-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.4-3178C6?logo=typescript&logoColor=white)
+![RxJS](https://img.shields.io/badge/RxJS-7.8-B7178C?logo=reactivex&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Fonctionnalités
 
-## Code scaffolding
+- Affichage de la liste des employés dans un tableau (ID, prénom, nom, email)
+- Ajout d'un employé via un formulaire réactif avec validation (champs obligatoires, format email)
+- Modification d'un employé depuis une fenêtre modale pré-remplie
+- Suppression d'un employé avec modale de confirmation
+- Messages de succès temporaires après modification ou suppression
+- Formulaire de modification autonome (par identifiant)
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Stack technique
 
-## Build
+| Élément | Version / détail |
+|---|---|
+| Framework | Angular 18 (architecture à base de `NgModule`) |
+| Langage | TypeScript ~5.4 |
+| Formulaires | Reactive Forms (`FormBuilder`, `Validators`) |
+| HTTP | `HttpClient` + RxJS 7.8 |
+| UI | Bootstrap 5.3.3 (npm) ; Bootstrap 4.3.1 + jQuery chargés par CDN dans `index.html` pour les modales |
+| Tests | Karma + Jasmine (fichiers `.spec.ts` générés) |
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Architecture
 
-## Running unit tests
+```
+src/app/
+├── app.module.ts                 # Module racine (HttpClientModule, ReactiveFormsModule)
+├── app.component.html            # Page unique : liste + ajout + modification
+├── employee.model.ts             # Modèle Employee (id, nom, prenom, email)
+├── employee.service.ts           # Appels HTTP vers l'API Spring Boot
+├── employee-list/                # Tableau, modales d'édition et de suppression
+├── employe-add/                  # Formulaire d'ajout
+└── employe-update/               # Formulaire de modification par ID
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Appels API (`employee.service.ts`)
 
-## Running end-to-end tests
+URL de base : `http://localhost:8080`
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+| Méthode du service | Requête |
+|---|---|
+| `getAllEmployees()` | `GET /employees` |
+| `getEmployeeById(id)` | `GET /employees/employee/{id}` |
+| `createEmployee(employee)` | `POST /employees/add` |
+| `updateEmployee(id, employee)` | `PUT /employees/employeeupdate/{id}` |
+| `deleteEmployee(id)` | `DELETE /employees/employeedelete/{id}` |
 
-## Further help
+## Prérequis
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Node.js et npm (version compatible avec Angular 18)
+- Angular CLI 18 (facultatif, `npx ng` fonctionne aussi)
+- Le backend [Crud-bakcend-springboot](https://github.com/SaadEssfali/Crud-bakcend-springboot) démarré sur `http://localhost:8080`
+
+## Installation et lancement
+
+```bash
+git clone https://github.com/SaadEssfali/Crud-Angular-frontend.git
+cd Crud-Angular-frontend
+npm install
+npm start          # équivalent à ng serve
+```
+
+L'application est accessible sur `http://localhost:4200`. Le backend autorise explicitement cette origine (CORS).
+
+Autres scripts disponibles :
+
+```bash
+npm run build      # build de production dans dist/springbootangular
+npm run watch      # build en mode développement avec rechargement
+npm test           # tests unitaires (Karma)
+```
+
+## Pistes d'amélioration
+
+- Externaliser l'URL de l'API dans les fichiers `environment`
+- Utiliser le routage Angular (routes vides actuellement) pour séparer liste, ajout et modification
+- Unifier la version de Bootstrap (npm 5.3 vs CDN 4.3) et remplacer les modales jQuery par une solution Angular
+- Rafraîchir la liste après un ajout sans rechargement de page
+
+## Auteur
+
+**Saad Essfali** – [github.com/SaadEssfali](https://github.com/SaadEssfali)
